@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartilha Acessível: Como Abrir seu MEI (Linguagem Simples)</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #e0f2fe;
+      --bg-warn-soft: #fef3c7;
+      --bg-ok-soft: #dcfce7;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --primary: #0f3d68;
+      --primary-hover: #0a2a4a;
+      --accent: #0369a1;
+      --border: #cbd5e1;
+      --focus-ring: #f59e0b;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e3a8a;
+    }
+
+    body.high-contrast {
+      --bg-page: #000000;
+      --bg-card: #0a0a0a;
+      --bg-subtle: #141414;
+      --bg-accent-soft: #1a1a00;
+      --bg-warn-soft: #1f1700;
+      --bg-ok-soft: #001f0d;
+      --text-main: #ffffff;
+      --text-muted: #f1f5f9;
+      --primary: #ffd60a;
+      --primary-hover: #ffea75;
+      --accent: #ffd60a;
+      --border: #ffd60a;
+      --focus-ring: #00ffff;
+      --badge-bg: #ffd60a;
+      --badge-text: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(17px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1.25rem;
+      background: var(--primary);
+      color: var(--bg-page);
+      font-weight: 700;
+      z-index: 2000;
+      border-radius: 0.5rem;
+      text-decoration: none;
+    }
+
+    /* Barra fixa de acessibilidade */
+    .a11y-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-card);
+      border-bottom: 2px solid var(--border);
+      padding: 0.65rem 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .a11y-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .a11y-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .btn-a11y {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-a11y:hover {
+      background-color: var(--bg-accent-soft);
+    }
+
+    .btn-a11y[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--bg-page);
+      border-color: var(--primary);
+    }
+
+    select.btn-a11y {
+      padding-right: 1.5rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Cabeçalho principal */
+    header.hero {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      header.hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kicker {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--primary);
+      color: var(--bg-page);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--border);
+    }
+
+    /* Sumário navegável */
+    nav.toc {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.75rem;
+    }
+
+    nav.toc h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    nav.toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav.toc a {
+      display: inline-block;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.45rem;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--border);
+    }
+
+    nav.toc a.active,
+    nav.toc a:hover {
+      background-color: var(--primary);
+      color: var(--bg-page);
+      border-color: var(--primary);
+    }
+
+    /* Capítulos */
+    section.chapter {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--bg-subtle);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .chapter-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    .btn-listen {
+      background-color: var(--bg-accent-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 0.45rem;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .card-info {
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.05rem;
+    }
+
+    .card-info strong.big {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin: 0.25rem 0;
+    }
+
+    .callout {
+      border-left: 5px solid var(--primary);
+      background-color: var(--bg-accent-soft);
+      padding: 1rem 1.15rem;
+      border-radius: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .callout.warn {
+      border-left-color: #b45309;
+      background-color: var(--bg-warn-soft);
+    }
+
+    .callout.ok {
+      border-left-color: #15803d;
+      background-color: var(--bg-ok-soft);
+    }
+
+    body.high-contrast .callout.warn,
+    body.high-contrast .callout.ok {
+      border-left-color: #ffd60a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Checklist interativo */
+    .progress-wrap {
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-bar-bg {
+      height: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.25s ease;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .step-item input[type="checkbox"] {
+      width: 1.35rem;
+      height: 1.35rem;
+      margin-top: 0.2rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Glossário e Libras */
+    .search-box {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 0.5rem;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .glossary-item {
+      border: 1.5px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+      background-color: var(--bg-subtle);
+    }
+
+    .glossary-item dt {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .glossary-item dd {
+      margin: 0;
+    }
+
+    .libras-tag {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.4rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .creators-box {
+      background-color: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      margin: 1rem auto 0;
+      max-width: 780px;
+      text-align: left;
+    }
+
+    .creators-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .creators-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.25rem 1.25rem;
+    }
+
+    footer.doc-footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--border);
+    }
+
+    @media print {
+      .a11y-bar, nav.toc, .btn-listen, .hero-links, .search-box {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      section.chapter, header.hero {
+        border: 1px solid #000000 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Barra de Acessibilidade -->
+  <div class="a11y-bar" role="region" aria-label="Barra de ferramentas de acessibilidade">
+    <div class="a11y-inner">
+      <span class="a11y-label">Acessibilidade</span>
+      <div class="a11y-controls">
+        <button type="button" class="btn-a11y" id="btn-font-dec" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" class="btn-a11y" id="btn-font-reset" aria-label="Restaurar tamanho padrão da letra">100%</button>
+        <button type="button" class="btn-a11y" id="btn-font-inc" aria-label="Aumentar tamanho da letra">A+</button>
+        <button type="button" class="btn-a11y" id="btn-contrast" aria-pressed="false">Alto Contraste</button>
+        <button type="button" class="btn-a11y" id="btn-read-all" aria-pressed="false">Ouvir Cartilha</button>
+        <label for="speech-rate" class="skip-link">Velocidade da leitura em voz</label>
+        <select id="speech-rate" class="btn-a11y" aria-label="Velocidade da voz">
+          <option value="0.85">Voz 0,85x</option>
+          <option value="1" selected>Voz 1,0x</option>
+          <option value="1.2">Voz 1,2x</option>
+        </select>
+        <button type="button" class="btn-a11y" id="btn-print">Imprimir / PDF</button>
+        <button type="button" class="btn-a11y" id="btn-txt">Baixar Texto (Braille/Leitor)</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo-principal" class="container">
+    <!-- Cabeçalho -->
+    <header class="hero">
+      <div>
+        <span class="kicker">Linguagem Simples • Atualizado conforme LC nº 238/2026</span>
+        <h1>Cartilha Acessível: Como Abrir seu MEI</h1>
+        <p>
+          Guia prático para <strong>Pessoas com Deficiência (PCD)</strong> que desejam formalizar seu próprio negócio
+          com segurança, autonomia e informação oficial verificada.
+        </p>
+        <div class="hero-links">
+          <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Abrir MEI Oficial (gov.br/mei) ↗
+          </a>
+          <a href="https://meu.inss.gov.br/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Consultar Meu INSS ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Ilustração inclusiva SVG com descrição acessível -->
+      <svg width="170" height="150" viewBox="0 0 170 150" role="img" aria-label="Ilustração de empreendedor com deficiência utilizando computador acessível com selo de formalização gratuita">
+        <rect x="8" y="8" width="154" height="134" rx="16" fill="#e0f2fe" stroke="#0f3d68" stroke-width="3" />
+        <circle cx="62" cy="48" r="16" fill="#0f3d68" />
+        <path d="M40 94 C40 74, 84 74, 84 94" fill="#0369a1" />
+        <circle cx="58" cy="108" r="18" fill="none" stroke="#0f3d68" stroke-width="5" />
+        <rect x="92" y="56" width="52" height="36" rx="5" fill="#ffffff" stroke="#0f3d68" stroke-width="3" />
+        <path d="M106 74 L115 82 L131 66" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="86" y="94" width="64" height="8" rx="4" fill="#0f3d68" />
+      </svg>
+    </header>
+
+    <!-- Sumário -->
+    <nav class="toc" aria-label="Sumário dos capítulos">
+      <h2>Navegue pelos capítulos</h2>
+      <ul>
+        <li><a href="#cap1">1. Seus Direitos (LBI)</a></li>
+        <li><a href="#cap2">2. Vantagens e DAS 2026</a></li>
+        <li><a href="#cap3">3. Limites (2026 a 2028)</a></li>
+        <li><a href="#cap4">4. Benefícios INSS e BPC</a></li>
+        <li><a href="#cap5">5. Passo a Passo</a></li>
+        <li><a href="#cap6">6. Se o Negócio Crescer</a></li>
+        <li><a href="#cap7">7. Glossário e Libras</a></li>
+      </ul>
+    </nav>
+
+    <!-- Capítulo 1 -->
+    <section id="cap1" class="chapter" aria-labelledby="tit-cap1">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 1</span>
+          <h2 id="tit-cap1">Empreender é seu direito garantido por lei</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap1">Ouvir capítulo</button>
+      </div>
+      <p>
+        A <strong>Lei Brasileira de Inclusão (Lei nº 13.146/2015)</strong> garante a toda pessoa com deficiência o
+        direito ao trabalho de sua livre escolha e aceitação, em ambiente acessível e inclusivo, em igualdade de
+        oportunidades com as demais pessoas.
+      </p>
+      <p>
+        Isso inclui o direito de abrir e administrar o próprio negócio com autonomia, acesso à informação em formatos
+        acessíveis (como leitores de tela, Libras, letras ampliadas e Braille) e atendimento sem barreiras nos órgãos públicos.
+      </p>
+      <div class="callout ok">
+        <strong>Atenção contra golpes:</strong> A abertura, alteração e baixa do MEI são <strong>100% gratuitas</strong> e
+        feitas exclusivamente no endereço oficial <strong>gov.br/mei</strong> (Portal Empresas &amp; Negócios). Nunca pague
+        taxas de cadastro para sites privados nem boletos enviados por associações desconhecidas.
+      </div>
+    </section>
+
+    <!-- Capítulo 2 -->
+    <section id="cap2" class="chapter" aria-labelledby="tit-cap2">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 2</span>
+          <h2 id="tit-cap2">O que é o MEI, Vantagens e Valores do DAS em 2026</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap2">Ouvir capítulo</button>
+      </div>
+      <p>
+        O <strong>Microempreendedor Individual (MEI)</strong> é o modelo mais simples para quem trabalha por conta própria
+        se formalizar. Ao concluir o cadastro pela internet, você recebe na hora o seu <strong>CNPJ</strong> e o
+        <strong>CCMEI</strong> (Certificado da Condição de Microempreendedor Individual).
+      </p>
+      <div class="grid-cards">
+        <div class="card-info">
+          <span>Custo de abertura</span>
+          <strong class="big">R$ 0,00 (Gratuito)</strong>
+          <span>Cadastro online sem taxa de junta comercial ou cartório.</span>
+        </div>
+        <div class="card-info">
+          <span>Impostos federais isentos</span>
+          <strong class="big">IRPJ, CSLL, PIS, COFINS e IPI</strong>
+          <span>Além da isenção do INSS patronal (20%) sobre sua remuneração.</span>
+        </div>
+        <div class="card-info">
+          <span>Cobertura previdenciária</span>
+          <strong class="big">Direitos no INSS</strong>
+          <span>Aposentadoria por idade, auxílio por incapacidade, salário-maternidade e pensão por morte (cumprida a carência).</span>
+        </div>
+      </div>
+
+      <h3>Valor mensal da guia DAS em 2026 (vencimento todo dia 20)</h3>
+      <p>
+        O pagamento mensal é feito em um único boleto, chamado <strong>DAS</strong>, calculado sobre o salário mínimo de
+        <strong>R$ 1.621,00</strong> em 2026 (5% para o INSS + R$ 1,00 de ICMS e/ou R$ 5,00 de ISS):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo de Atividade</th>
+            <th>Composição do Tributo</th>
+            <th>Valor Mensal em 2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Comércio ou Indústria</strong></td>
+            <td>R$ 81,05 (INSS) + R$ 1,00 (ICMS)</td>
+            <td><strong>R$ 82,05</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Prestação de Serviços</strong></td>
+            <td>R$ 81,05 (INSS) + R$ 5,00 (ISS)</td>
+            <td><strong>R$ 86,05</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Comércio e Serviços juntos</strong></td>
+            <td>R$ 81,05 (INSS) + R$ 1,00 (ICMS) + R$ 5,00 (ISS)</td>
+            <td><strong>R$ 87,05</strong></td>
+          </tr>
+          <tr>
+            <td><strong>MEI Caminhoneiro</strong></td>
+            <td>12% do salário mínimo (R$ 194,52) + ICMS/ISS</td>
+            <td><strong>R$ 195,52 a R$ 200,52</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Capítulo 3 -->
+    <section id="cap3" class="chapter" aria-labelledby="tit-cap3">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 3</span>
+          <h2 id="tit-cap3">Regras e Novos Limites (2026, 2027 e 2028)</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap3">Ouvir capítulo</button>
+      </div>
+      <p>
+        A <strong>Lei Complementar nº 238, de 21 de outubro de 2026</strong>, aprovou o aumento gradual do teto de
+        faturamento e do número de empregados do MEI para os próximos anos:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Ano</th>
+            <th>Limite Anual (MEI Geral)</th>
+            <th>Média Mensal Proporcional</th>
+            <th>Empregados Permitidos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2026</strong> (vigente)</td>
+            <td><strong>R$ 81.000,00</strong></td>
+            <td>R$ 6.750,00 / mês</td>
+            <td>Até <strong>1 funcionário</strong></td>
+          </tr>
+          <tr>
+            <td><strong>2027</strong> (a partir de 01/01)</td>
+            <td><strong>R$ 110.000,00</strong></td>
+            <td>R$ 9.166,67 / mês</td>
+            <td>Até <strong>2 funcionários</strong></td>
+          </tr>
+          <tr>
+            <td><strong>2028</strong> (a partir de 01/01)</td>
+            <td><strong>R$ 140.000,00</strong></td>
+            <td>R$ 11.666,67 / mês</td>
+            <td>Até <strong>2 funcionários</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Faturamento proporcional no ano de abertura:</strong> Se você abrir o MEI no meio do ano, o seu limite
+        não é o valor cheio do ano. Multiplique a média mensal (<strong>R$ 6.750,00</strong> em 2026) pelo número de
+        meses entre a abertura e dezembro.
+      </div>
+
+      <h3>Outras regras importantes do dia a dia</h3>
+      <ul>
+        <li><strong>Sem sócios ou filiais:</strong> Você não pode ter sócios, abrir filiais nem ser titular, sócio ou administrador de outra empresa.</li>
+        <li><strong>Salário do funcionário:</strong> O empregado contratado deve receber <strong>1 salário mínimo ou o piso salarial da categoria</strong>.</li>
+        <li><strong>Bens pessoais:</strong> No MEI, o patrimônio pessoal não fica separado das dívidas da empresa.</li>
+        <li><strong>Declaração Anual (DASN-SIMEI):</strong> Deve ser enviada todo ano até <strong>31 de maio</strong>, mesmo que você não tenha faturado nada (o atraso gera multa mínima de R$ 50,00).</li>
+      </ul>
+    </section>
+
+    <!-- Capítulo 4 -->
+    <section id="cap4" class="chapter" aria-labelledby="tit-cap4">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 4</span>
+          <h2 id="tit-cap4">Atenção aos Benefícios do INSS e BPC/LOAS</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap4">Ouvir capítulo</button>
+      </div>
+      <p>
+        Antes de abrir o CNPJ, é fundamental conferir qual benefício você recebe hoje, pois a abertura do MEI tem efeitos
+        diferentes na Previdência e na Assistência Social:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Benefício que você recebe hoje</th>
+            <th>O que acontece ao abrir o MEI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BPC / LOAS</strong><br>(Benefício de Prestação Continuada)</td>
+            <td><strong>Fica suspenso</strong> enquanto o MEI estiver ativo e gerando renda. Se você encerrar o CNPJ e voltar a cumprir os critérios de renda familiar, pode pedir a <strong>reativação</strong> no Meu INSS sem precisar refazer todo o processo do zero.</td>
+          </tr>
+          <tr>
+            <td><strong>Aposentadoria por Incapacidade Permanente</strong> (antiga invalidez) ou <strong>Auxílio por Incapacidade Temporária</strong></td>
+            <td><strong>Cancelamento automático do benefício.</strong> Para o INSS, abrir empresa indica recuperação da capacidade para o trabalho.</td>
+          </tr>
+          <tr>
+            <td><strong>Aposentadoria da Pessoa com Deficiência</strong> (por idade ou tempo de contribuição — LC nº 142/2013)</td>
+            <td><strong>Permanece ativo normalmente.</strong> Você pode empreender como MEI e continuar recebendo sua aposentadoria sem desconto (pagando o DAS normalmente).</td>
+          </tr>
+          <tr>
+            <td><strong>Auxílio-Acidente</strong></td>
+            <td><strong>Permanece ativo normalmente</strong>, pois tem natureza indenizatória e pode ser acumulado com renda de trabalho.</td>
+          </tr>
+          <tr>
+            <td><strong>Seguro-Desemprego</strong></td>
+            <td>Ter CNPJ MEI ativo pode impedir a liberação das parcelas do seguro-desemprego em caso de demissão sem justa causa.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Capítulo 5 -->
+    <section id="cap5" class="chapter" aria-labelledby="tit-cap5">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 5</span>
+          <h2 id="tit-cap5">Passo a Passo para Abrir seu MEI (Checklist Interativo)</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap5">Ouvir capítulo</button>
+      </div>
+
+      <div class="progress-wrap" aria-live="polite">
+        <strong id="progress-text">Progresso do seu planejamento: 0 de 4 etapas concluídas (0%)</strong>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <input type="checkbox" id="step1" class="step-check" />
+        <label for="step1">
+          <strong>Passo 1 — Confira a atividade (CNAE) e sua situação no INSS:</strong><br />
+          Verifique se o seu trabalho está na lista oficial de ocupações permitidas para o MEI (você pode escolher
+          <strong>1 atividade principal e até 15 secundárias</strong>). Se recebe algum benefício, consulte antes a tabela do Capítulo 4.
+        </label>
+      </div>
+
+      <div class="step-item">
+        <input type="checkbox" id="step2" class="step-check" />
+        <label for="step2">
+          <strong>Passo 2 — Consulte a prefeitura sobre o endereço:</strong><br />
+          O MEI não precisa abrir protocolo prévio na REDESIM antes de se cadastrar, mas vale confirmar na
+          <strong>prefeitura da sua cidade</strong> se a atividade escolhida pode funcionar no seu endereço (inclusive se for atendimento em casa ou online).
+        </label>
+      </div>
+
+      <div class="step-item">
+        <input type="checkbox" id="step3" class="step-check" />
+        <label for="step3">
+          <strong>Passo 3 — Cadastre-se grátis em gov.br/mei (conta Prata ou Ouro):</strong><br />
+          Para brasileiros, o sistema exige <strong>conta gov.br nível Prata ou Ouro</strong>. Acesse
+          <strong>gov.br/mei</strong>, preencha seus dados gratuitamente e baixe na hora o seu certificado <strong>CCMEI</strong>.
+        </label>
+      </div>
+
+      <div class="step-item">
+        <input type="checkbox" id="step4" class="step-check" />
+        <label for="step4">
+          <strong>Passo 4 — Dispensa de alvará prévio e normas locais:</strong><br />
+          Ao emitir o CCMEI, você assina o termo que garante <strong>início imediato das atividades com dispensa de alvará e licença prévia</strong>.
+          Mesmo assim, mantenha seu espaço dentro das normas de segurança do <strong>Corpo de Bombeiros</strong> e da <strong>Vigilância Sanitária</strong>.
+        </label>
+      </div>
+    </section>
+
+    <!-- Capítulo 6 -->
+    <section id="cap6" class="chapter" aria-labelledby="tit-cap6">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 6</span>
+          <h2 id="tit-cap6">E se o Negócio Crescer? (ME, EPP e SLU)</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap6">Ouvir capítulo</button>
+      </div>
+      <p>
+        Se o seu faturamento ultrapassar o teto do MEI ou se você quiser ter sócios ou abrir filiais, é possível migrar
+        para outros portes empresariais com o apoio de um profissional de contabilidade:
+      </p>
+      <div class="grid-cards">
+        <div class="card-info">
+          <span>Microempresa (ME)</span>
+          <strong class="big">Até R$ 360 mil / ano</strong>
+          <span>Pode ter sócios, filiais e maior quadro de funcionários.</span>
+        </div>
+        <div class="card-info">
+          <span>Empresa de Pequeno Porte (EPP)</span>
+          <strong class="big">Até R$ 4,8 milhões / ano</strong>
+          <span>Para negócios em expansão, mantendo acesso ao Simples Nacional.</span>
+        </div>
+        <div class="card-info">
+          <span>Proteção Patrimonial (SLU)</span>
+          <strong class="big">Sociedade Limitada Unipessoal</strong>
+          <span>Permite empreender sozinho separando seus bens pessoais das dívidas da empresa.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo 7 -->
+    <section id="cap7" class="chapter" aria-labelledby="tit-cap7">
+      <div class="chapter-head">
+        <div>
+          <span class="chapter-num">Capítulo 7</span>
+          <h2 id="tit-cap7">Glossário em Linguagem Simples e Orientações em Libras</h2>
+        </div>
+        <button type="button" class="btn-listen" data-target="cap7">Ouvir capítulo</button>
+      </div>
+      <p>
+        Pesquise qualquer sigla abaixo para ver seu significado e a referência de sinalização recomendada para intérpretes
+        de Libras (padrão <strong>ABNT NBR 15290</strong>: janela no canto inferior direito, mínimo de 1/4 da largura e altura da tela, fundo neutro e roupa lisa contrastante):
+      </p>
+      <label for="glossary-search" class="skip-link">Buscar termo ou sigla no glossário</label>
+      <input type="search" id="glossary-search" class="search-box" placeholder="Digite uma sigla ou palavra (ex.: BPC, CCMEI, DAS, CNAE, SLU)..." />
+
+      <dl id="glossary-list">
+        <div class="glossary-item" data-term="lbi lei brasileira de inclusao">
+          <dt>LBI — Lei Brasileira de Inclusão (Lei nº 13.146/2015)</dt>
+          <dd>
+            Estatuto da Pessoa com Deficiência que assegura direitos fundamentais, acessibilidade e autonomia para trabalhar e empreender.
+            <div><span class="libras-tag">Libras: Sinalizar LEI + INCLUSÃO + PESSOA COM DEFICIÊNCIA (evitar apenas soletrar L-B-I).</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="mei microempreendedor individual">
+          <dt>MEI — Microempreendedor Individual</dt>
+          <dd>
+            Categoria simplificada de formalização para quem trabalha por conta própria, com CNPJ gratuito e tributação mensal fixa.
+            <div><span class="libras-tag">Libras: Soletrar M-E-I e associar a TRABALHAR POR CONTA PRÓPRIA / EMPRESA PEQUENA.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="cnpj cadastro nacional pessoa juridica">
+          <dt>CNPJ — Cadastro Nacional da Pessoa Jurídica</dt>
+          <dd>
+            Número oficial de identificação da sua empresa na Receita Federal, emitido na hora ao concluir o cadastro do MEI.
+            <div><span class="libras-tag">Libras: Soletrar C-N-P-J e associar a DOCUMENTO / REGISTRO OFICIAL DA EMPRESA.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="ccmei certificado condicao microempreendedor">
+          <dt>CCMEI — Certificado da Condição de Microempreendedor Individual</dt>
+          <dd>
+            Documento oficial que comprova a abertura do MEI, substitui o requerimento de empresário e já inclui a dispensa de alvará prévio.
+            <div><span class="libras-tag">Libras: Soletrar C-C-M-E-I e associar a CERTIFICADO OFICIAL DE ABERTURA DA EMPRESA.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="das documento arrecadacao simples nacional guia boleto">
+          <dt>DAS — Documento de Arrecadação do Simples Nacional</dt>
+          <dd>
+            Guia mensal única que reúne a contribuição do INSS e o imposto estadual/municipal (ICMS/ISS), com vencimento todo dia 20.
+            <div><span class="libras-tag">Libras: Soletrar D-A-S e explicar como CONTA ÚNICA / BOLETO MENSAL DE IMPOSTO.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="irpj csll pis cofins ipi impostos federais">
+          <dt>IRPJ, CSLL, PIS, COFINS e IPI</dt>
+          <dd>
+            Tributos federais dos quais o MEI é isento, simplificando a rotina tributária do pequeno empreendedor.
+            <div><span class="libras-tag">Libras: Sinalizar VÁRIOS IMPOSTOS DO GOVERNO FEDERAL para manter a fluidez.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="bpc loas beneficio prestacao continuada inss">
+          <dt>BPC / LOAS — Benefício de Prestação Continuada</dt>
+          <dd>
+            Benefício assistencial pago pelo INSS que fica suspenso enquanto o titular tiver MEI ativo, podendo ser reativado após a baixa do CNPJ.
+            <div><span class="libras-tag">Libras: Soletrar B-P-C e sinalizar BENEFÍCIO DO GOVERNO / INSS PARA PESSOA COM DEFICIÊNCIA.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="cnae classificacao nacional atividades economicas profissoes">
+          <dt>CNAE — Classificação Nacional de Atividades Econômicas</dt>
+          <dd>
+            Código que identifica cada profissão ou atividade exercida pela empresa. O MEI pode registrar 1 principal e até 15 secundárias.
+            <div><span class="libras-tag">Libras: Soletrar C-N-A-E e associar a LISTA DE PROFISSÕES / ATIVIDADES.</span></div>
+          </dd>
+        </div>
+
+        <div class="glossary-item" data-term="slu sociedade limitada unipessoal bens pessoais">
+          <dt>SLU — Sociedade Limitada Unipessoal</dt>
+          <dd>
+            Natureza jurídica para quem migra para ME ou EPP sem sócios e deseja separar seus bens pessoais das obrigações da empresa.
+            <div><span class="libras-tag">Libras: Sinalizar EMPRESA INDIVIDUAL QUE PROTEGE BENS PESSOAIS.</span></div>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="doc-footer">
+      <div class="creators-box">
+        <p class="creators-title">Autoria / Criadores</p>
+        <ul class="creators-list">
+          <li>Brenno Odirley de Araujo Aleixo</li>
+          <li>Dhêmerson Monteiro Ferreira</li>
+          <li>João Fernando Silva de Souza</li>
+          <li>Lucas Gomes Pinheiro</li>
+          <li>Lucas Juarez Lima dos Santos</li>
+          <li>Maycon Melk Pinheiro Silva</li>
+          <li>Vivian dos Santos de Oliveira</li>
+        </ul>
+      </div>
+      <p style="margin-top: 1rem;">
+        <strong>Cartilha Digital Acessível — Como Abrir seu MEI (Linguagem Simples)</strong><br />
+        Conteúdo alinhado à Lei Brasileira de Inclusão (Lei nº 13.146/2015), Lei Complementar nº 123/2006,
+        Lei Complementar nº 238/2026 e orientações oficiais do Portal Empresas &amp; Negócios (gov.br/mei).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Controle de tamanho de fonte (100% a 160%)
+      let scale = 1.0;
+      const root = document.documentElement;
+      const btnReset = document.getElementById('btn-font-reset');
+
+      function updateScale(newScale) {
+        scale = Math.min(1.6, Math.max(0.9, Math.round(newScale * 100) / 100));
+        root.style.setProperty('--font-scale', scale);
+        btnReset.textContent = Math.round(scale * 100) + '%';
+      }
+
+      document.getElementById('btn-font-inc').addEventListener('click', () => updateScale(scale + 0.1));
+      document.getElementById('btn-font-dec').addEventListener('click', () => updateScale(scale - 0.1));
+      btnReset.addEventListener('click', () => updateScale(1.0));
+
+      // 2. Modo Alto Contraste
+      const btnContrast = document.getElementById('btn-contrast');
+      btnContrast.addEventListener('click', () => {
+        const active = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', String(active));
+      });
+
+      // 3. Leitura em Voz (Web Speech API - pt-BR)
+      const btnReadAll = document.getElementById('btn-read-all');
+      const rateSelect = document.getElementById('speech-rate');
+      let isReadingAll = false;
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isReadingAll = false;
+        btnReadAll.setAttribute('aria-pressed', 'false');
+        btnReadAll.textContent = 'Ouvir Cartilha';
+        document.querySelectorAll('.btn-listen').forEach(b => (b.textContent = 'Ouvir capítulo'));
+      }
+
+      function speakText(text, onEnd) {
+        if (!('speechSynthesis' in window)) {
+          alert('Seu navegador não oferece suporte nativo à leitura em voz.');
+          return;
+        }
+        stopSpeech();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'pt-BR';
+        utter.rate = parseFloat(rateSelect.value || '1');
+        utter.onend = () => {
+          if (onEnd) onEnd();
+        };
+        utter.onerror = () => stopSpeech();
+        window.speechSynthesis.speak(utter);
+      }
+
+      btnReadAll.addEventListener('click', () => {
+        if (isReadingAll) {
+          stopSpeech();
+          return;
+        }
+        const mainText = document.getElementById('conteudo-principal').innerText;
+        speakText(mainText, stopSpeech);
+        isReadingAll = true;
+        btnReadAll.setAttribute('aria-pressed', 'true');
+        btnReadAll.textContent = 'Parar Leitura';
+      });
+
+      document.querySelectorAll('.btn-listen').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const wasReadingThis = btn.textContent === 'Parar';
+          if (wasReadingThis) {
+            stopSpeech();
+            return;
+          }
+          const sec = document.getElementById(btn.dataset.target);
+          if (!sec) return;
+          speakText(sec.innerText, stopSpeech);
+          btn.textContent = 'Parar';
+        });
+      });
+
+      // 4. Impressão / PDF
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // 5. Exportar texto puro (.txt) para Braille e leitores de tela
+      document.getElementById('btn-txt').addEventListener('click', () => {
+        const lines = [];
+        lines.push('CARTILHA ACESSIVEL: COMO ABRIR SEU MEI (LINGUAGEM SIMPLES)');
+        lines.push('Atualizada conforme a Lei Complementar n. 238/2026 e Portal gov.br/mei');
+        lines.push('====================================================================');
+        lines.push('');
+
+        document.querySelectorAll('section.chapter').forEach(sec => {
+          const title = sec.querySelector('h2').innerText.toUpperCase();
+          lines.push(title);
+          lines.push('-'.repeat(title.length));
+          sec.querySelectorAll('p, li, tr, .callout, .glossary-item').forEach(el => {
+            const txt = el.innerText.replace(/\s+/g, ' ').trim();
+            if (txt) lines.push(txt);
+          });
+          lines.push('');
+        });
+
+        const creators = Array.from(document.querySelectorAll('.creators-list li')).map(li => li.innerText.trim());
+        if (creators.length) {
+          lines.push('AUTORIA / CRIADORES');
+          lines.push('-------------------');
+          creators.forEach(c => lines.push(c));
+          lines.push('');
+        }
+
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cartilha_mei_acessivel_braille_leitor.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // 6. Checklist interativo com barra de progresso
+      const checks = Array.from(document.querySelectorAll('.step-check'));
+      const progressText = document.getElementById('progress-text');
+      const progressFill = document.getElementById('progress-fill');
+
+      function updateProgress() {
+        const done = checks.filter(c => c.checked).length;
+        const pct = Math.round((done / checks.length) * 100);
+        progressText.textContent = `Progresso do seu planejamento: ${done} de ${checks.length} etapas concluídas (${pct}%)`;
+        progressFill.style.width = pct + '%';
+      }
+
+      checks.forEach(c => c.addEventListener('change', updateProgress));
+
+      // 7. Filtro do glossário
+      const searchInput = document.getElementById('glossary-search');
+      const items = Array.from(document.querySelectorAll('.glossary-item'));
+
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        items.forEach(item => {
+          const hay = (item.dataset.term + ' ' + item.innerText)
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+          item.style.display = !q || hay.includes(q) ? 'block' : 'none';
+        });
+      });
+
+      // 8. Destaque automático do capítulo ativo no sumário
+      const navLinks = Array.from(document.querySelectorAll('nav.toc a'));
+      const chapters = Array.from(document.querySelectorAll('section.chapter'));
+
+      window.addEventListener('scroll', () => {
+        let currentId = '';
+        chapters.forEach(sec => {
+          const top = sec.getBoundingClientRect().top;
+          if (top <= 160) currentId = sec.id;
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
